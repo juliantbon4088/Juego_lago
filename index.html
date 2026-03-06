@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lago de Datos Universal — Hogar Universal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Nunito:wght@400;600;700;800;900&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:    #002160;
+    --navy2:   #001540;
+    --navy3:   #002d7a;
+    --green:   #C4D600;
+    --green2:  #a8b800;
+    --white:   #ffffff;
+    --light:   #f0f4ff;
+    --gray:    #e8ecf5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--light);
+    color: var(--navy);
+  }
+
+  /* ── PAGE WRAPPER ── */
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 0 60px;
+  }
+
+  /* ══════════════════════════
+     HERO HEADER
+  ══════════════════════════ */
+  .hero {
+    background: linear-gradient(135deg, var(--navy2) 0%, var(--navy) 55%, var(--navy3) 100%);
+    padding: 52px 48px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(196,214,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(196,214,0,0.04) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 340px; height: 340px;
+    background: radial-gradient(circle, rgba(196,214,0,0.12) 0%, transparent 68%);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 2; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(196,214,0,0.15);
+    border: 1px solid rgba(196,214,0,0.4);
+    border-radius: 100px;
+    padding: 5px 16px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.18em; color: var(--green);
+    text-transform: uppercase; margin-bottom: 20px;
+  }
+  .hero-tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: blink 2s ease infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero-layout { display: flex; align-items: center; gap: 48px; flex-wrap: wrap; }
+  .hero-text { flex: 1; min-width: 280px; }
+  .hero-eyebrow {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem;
+    letter-spacing: 0.22em; color: rgba(196,214,0,0.65);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  .hero-title {
+    font-family: 'Orbitron', monospace; font-weight: 900;
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    color: var(--white); line-height: 1.05; margin-bottom: 8px;
+  }
+  .hero-title em { color: var(--green); font-style: normal; display: block; }
+  .hero-divider {
+    width: 64px; height: 4px;
+    background: linear-gradient(90deg, var(--green), transparent);
+    margin: 16px 0;
+  }
+  .hero-desc {
+    font-size: 1.05rem; font-weight: 600; color: rgba(255,255,255,0.72);
+    line-height: 1.65; max-width: 500px;
+  }
+  .hero-desc strong { color: var(--green); font-weight: 800; }
+
+  /* lake SVG illustration */
+  .hero-visual { flex-shrink: 0; }
+  .lake-svg { width: 260px; height: 200px; }
+
+  /* hero pills row */
+  .hero-pills {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px;
+  }
+  .h-pill {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 100px; padding: 7px 16px;
+    font-size: 0.8rem; font-weight: 700; color: rgba(255,255,255,0.8);
+  }
+  .h-pill .pi { font-size: 1rem; }
+
+  /* ══════════════════════════
+     SECTION GENERIC
+  ══════════════════════════ */
+  .section { padding: 44px 48px; }
+  .section:nth-child(odd) { background: var(--white); }
+  .section:nth-child(even) { background: var(--gray); }
+
+  .sec-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--green); color: var(--navy);
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem;
+    font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 4px; margin-bottom: 10px;
+  }
+  .sec-title {
+    font-family: 'Orbitron', monospace; font-weight: 900;
+    font-size: clamp(1.2rem, 3vw, 1.65rem);
+    color: var(--navy); margin-bottom: 6px; line-height: 1.2;
+  }
+  .sec-sub {
+    font-size: 0.92rem; color: #4a5a80; margin-bottom: 28px; font-weight: 600;
+    max-width: 680px; line-height: 1.5;
+  }
+
+  /* ══════════════════════════
+     ANALOGY — QUÉ ES
+  ══════════════════════════ */
+  .analogy-grid {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 20px;
+    margin-bottom: 28px;
+  }
+  .a-card {
+    background: var(--navy);
+    border-radius: 18px; padding: 24px 20px;
+    text-align: center; color: var(--white);
+    position: relative; overflow: hidden;
+  }
+  .a-card::before {
+    content: ''; position: absolute; bottom: -20px; right: -20px;
+    width: 80px; height: 80px; border-radius: 50%;
+    background: rgba(196,214,0,0.08);
+  }
+  .a-card .a-ico { font-size: 2.8rem; margin-bottom: 12px; display: block; }
+  .a-card .a-lbl {
+    font-family: 'Orbitron', monospace; font-size: 0.72rem;
+    font-weight: 700; color: var(--green); letter-spacing: 0.1em;
+    margin-bottom: 8px; text-transform: uppercase;
+  }
+  .a-card .a-txt { font-size: 0.82rem; color: rgba(255,255,255,0.72); line-height: 1.55; }
+
+  .big-analogy {
+    background: linear-gradient(135deg, var(--navy), var(--navy3));
+    border-radius: 20px; padding: 28px 32px;
+    display: flex; align-items: center; gap: 24px;
+    color: var(--white);
+  }
+  .ba-icon { font-size: 3.5rem; flex-shrink: 0; }
+  .ba-title { font-family: 'Orbitron', monospace; font-weight: 900; font-size: 1rem; color: var(--green); margin-bottom: 8px; }
+  .ba-text { font-size: 0.9rem; color: rgba(255,255,255,0.8); line-height: 1.65; }
+  .ba-text strong { color: var(--green); }
+
+  /* ══════════════════════════
+     FLOW PIPELINE
+  ══════════════════════════ */
+  .flow-wrap {
+    display: flex; align-items: stretch; gap: 0;
+    overflow-x: auto; padding-bottom: 8px;
+  }
+  .flow-step {
+    flex: 1; min-width: 130px;
+    background: var(--navy); border-radius: 16px;
+    padding: 22px 16px; text-align: center; color: var(--white);
+    position: relative;
+  }
+  .flow-step:not(:last-child)::after {
+    content: '→';
+    position: absolute; right: -18px; top: 50%; transform: translateY(-50%);
+    font-size: 1.4rem; color: var(--green); z-index: 5; font-weight: 900;
+  }
+  .flow-step:not(:last-child) { margin-right: 28px; }
+  .flow-step .fs-ico { font-size: 2.2rem; margin-bottom: 10px; }
+  .flow-step .fs-num {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.58rem;
+    color: var(--green); letter-spacing: 0.15em; margin-bottom: 4px;
+  }
+  .flow-step .fs-lbl {
+    font-family: 'Orbitron', monospace; font-size: 0.68rem;
+    font-weight: 700; color: var(--white); margin-bottom: 8px; line-height: 1.3;
+  }
+  .flow-step .fs-desc { font-size: 0.72rem; color: rgba(255,255,255,0.6); line-height: 1.4; }
+  .flow-step.highlight { background: linear-gradient(145deg, var(--navy3), var(--navy)); border: 2px solid var(--green); }
+  .flow-step.highlight .fs-lbl { color: var(--green); }
+
+  /* ══════════════════════════
+     LAYERS — BRONZE/SILVER/GOLD
+  ══════════════════════════ */
+  .layers-wrap {
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .layer-row {
+    display: flex; align-items: center; gap: 20px;
+    background: var(--navy); border-radius: 16px; padding: 20px 24px;
+    color: var(--white);
+  }
+  .layer-badge {
+    flex-shrink: 0; width: 68px; height: 68px; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: 'Orbitron', monospace; font-size: 0.58rem; font-weight: 700;
+    letter-spacing: 0.06em; text-align: center; gap: 2px;
+  }
+  .layer-badge .lb-ico { font-size: 1.6rem; }
+  .layer-badge.bronze { background: rgba(205,127,50,0.2); border: 2px solid #cd7f32; color: #cd7f32; }
+  .layer-badge.silver { background: rgba(192,192,192,0.15); border: 2px solid #c0c0c0; color: #c0c0c0; }
+  .layer-badge.gold   { background: rgba(196,214,0,0.15); border: 2px solid var(--green); color: var(--green); }
+  .layer-body { flex: 1; }
+  .layer-name {
+    font-family: 'Orbitron', monospace; font-size: 0.8rem;
+    font-weight: 700; margin-bottom: 4px;
+  }
+  .layer-name.bronze { color: #cd7f32; }
+  .layer-name.silver { color: #c0c0c0; }
+  .layer-name.gold   { color: var(--green); }
+  .layer-desc { font-size: 0.82rem; color: rgba(255,255,255,0.72); line-height: 1.5; }
+  .layer-tag {
+    flex-shrink: 0; background: rgba(255,255,255,0.07);
+    border-radius: 10px; padding: 8px 16px; text-align: center;
+    font-size: 0.75rem; color: rgba(255,255,255,0.5);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .layer-tag strong { display: block; font-size: 1.1rem; color: var(--white); }
+
+  /* ══════════════════════════
+     AWS SECTION
+  ══════════════════════════ */
+  .aws-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 16px;
+  }
+  .aws-card {
+    background: var(--navy);
+    border-radius: 16px; padding: 22px 18px;
+    color: var(--white); border-left: 4px solid var(--green);
+    transition: transform 0.2s;
+  }
+  .aws-card:hover { transform: translateY(-3px); }
+  .aws-card .ac-ico { font-size: 2rem; margin-bottom: 10px; }
+  .aws-card .ac-name {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem;
+    color: var(--green); letter-spacing: 0.1em; margin-bottom: 6px;
+  }
+  .aws-card .ac-lbl { font-weight: 800; font-size: 0.88rem; margin-bottom: 6px; }
+  .aws-card .ac-desc { font-size: 0.75rem; color: rgba(255,255,255,0.62); line-height: 1.5; }
+
+  .aws-banner {
+    background: linear-gradient(135deg, var(--navy2), var(--navy3));
+    border: 2px solid var(--green);
+    border-radius: 20px; padding: 28px 32px;
+    display: flex; align-items: center; gap: 24px;
+    color: var(--white); margin-bottom: 28px;
+  }
+  .aws-logo { font-size: 3rem; flex-shrink: 0; }
+  .aws-banner-title { font-family: 'Orbitron', monospace; font-weight: 900; font-size: 1.05rem; color: var(--green); margin-bottom: 8px; }
+  .aws-banner-text { font-size: 0.88rem; color: rgba(255,255,255,0.78); line-height: 1.65; }
+  .aws-banner-text strong { color: var(--green); }
+
+  /* ══════════════════════════
+     CLEAN DATA
+  ══════════════════════════ */
+  .clean-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .clean-bad, .clean-good {
+    border-radius: 18px; padding: 24px;
+  }
+  .clean-bad { background: rgba(255,80,80,0.07); border: 2px solid rgba(255,80,80,0.25); }
+  .clean-good { background: rgba(196,214,0,0.07); border: 2px solid rgba(196,214,0,0.3); }
+  .clean-head {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+    font-family: 'Orbitron', monospace; font-size: 0.8rem; font-weight: 700;
+  }
+  .clean-bad .clean-head { color: #e05050; }
+  .clean-good .clean-head { color: var(--green2); }
+  .clean-head .ch-ico { font-size: 1.4rem; }
+  .clean-list { display: flex; flex-direction: column; gap: 10px; }
+  .clean-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 0.82rem; line-height: 1.5;
+  }
+  .clean-item .ci-dot {
+    width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 0.7rem; margin-top: 1px;
+  }
+  .clean-bad .ci-dot { background: rgba(255,80,80,0.15); color: #e05050; }
+  .clean-good .ci-dot { background: rgba(196,214,0,0.15); color: var(--green2); }
+
+  .clean-banner {
+    margin-top: 24px; background: var(--navy);
+    border-radius: 16px; padding: 20px 24px;
+    display: flex; align-items: center; gap: 16px; color: var(--white);
+  }
+  .clean-banner .cb-ico { font-size: 2rem; flex-shrink: 0; }
+  .clean-banner .cb-txt { font-size: 0.85rem; line-height: 1.6; color: rgba(255,255,255,0.8); }
+  .clean-banner .cb-txt strong { color: var(--green); }
+
+  /* ══════════════════════════
+     BENEFITS
+  ══════════════════════════ */
+  .benefits-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 18px;
+  }
+  .ben-card {
+    background: var(--navy); border-radius: 18px; padding: 24px 20px;
+    color: var(--white); text-align: center; position: relative; overflow: hidden;
+  }
+  .ben-card::after {
+    content: ''; position: absolute; bottom: -24px; left: 50%; transform: translateX(-50%);
+    width: 80px; height: 80px; border-radius: 50%;
+    background: rgba(196,214,0,0.06);
+  }
+  .ben-card .bc-ico { font-size: 2.6rem; margin-bottom: 12px; display: block; }
+  .ben-card .bc-lbl {
+    font-family: 'Orbitron', monospace; font-size: 0.7rem; font-weight: 700;
+    color: var(--green); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px;
+  }
+  .ben-card .bc-txt { font-size: 0.8rem; color: rgba(255,255,255,0.7); line-height: 1.55; }
+
+  /* ══════════════════════════
+     ROLES SECTION
+  ══════════════════════════ */
+  .roles-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(180px,1fr)); gap: 14px;
+  }
+  .role-card {
+    background: var(--white); border: 2px solid var(--gray);
+    border-radius: 14px; padding: 18px 16px; text-align: center;
+    transition: all 0.2s;
+  }
+  .role-card:hover { border-color: var(--green); transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,33,96,0.12); }
+  .role-card .rc-ico { font-size: 2.2rem; margin-bottom: 10px; display: block; }
+  .role-card .rc-role {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem;
+    color: var(--green2); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px;
+  }
+  .role-card .rc-lbl { font-weight: 800; font-size: 0.85rem; color: var(--navy); margin-bottom: 6px; }
+  .role-card .rc-desc { font-size: 0.72rem; color: #5a6a90; line-height: 1.45; }
+
+  /* ══════════════════════════
+     FOOTER CTA
+  ══════════════════════════ */
+  .footer-cta {
+    background: linear-gradient(135deg, var(--navy2) 0%, var(--navy) 60%, var(--navy3) 100%);
+    padding: 52px 48px;
+    text-align: center; color: var(--white);
+    position: relative; overflow: hidden;
+  }
+  .footer-cta::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(196,214,0,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(196,214,0,0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .footer-cta::after {
+    content: ''; position: absolute;
+    bottom: -100px; left: -100px;
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, rgba(196,214,0,0.08) 0%, transparent 65%);
+  }
+  .cta-inner { position: relative; z-index: 2; }
+  .cta-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(196,214,0,0.12); border: 1px solid rgba(196,214,0,0.35);
+    border-radius: 100px; padding: 5px 16px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem;
+    letter-spacing: 0.15em; color: var(--green); margin-bottom: 20px;
+  }
+  .cta-title {
+    font-family: 'Orbitron', monospace; font-weight: 900;
+    font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+    color: var(--white); margin-bottom: 12px; line-height: 1.2;
+  }
+  .cta-title span { color: var(--green); }
+  .cta-text {
+    font-size: 1rem; font-weight: 600; color: rgba(255,255,255,0.65);
+    max-width: 600px; margin: 0 auto 32px; line-height: 1.65;
+  }
+  .cta-text strong { color: var(--green); }
+  .cta-steps {
+    display: flex; justify-content: center; gap: 32px; flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+  .cta-step {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    width: 120px;
+  }
+  .cta-step .cs-ico {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: rgba(196,214,0,0.12); border: 2px solid rgba(196,214,0,0.3);
+    display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
+  }
+  .cta-step .cs-lbl { font-size: 0.78rem; font-weight: 700; color: rgba(255,255,255,0.75); text-align: center; }
+  .brand-line {
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+    border-top: 1px solid rgba(196,214,0,0.15); padding-top: 28px; margin-top: 12px;
+  }
+  .brand-logo {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--green); display: flex; align-items: center; justify-content: center;
+    font-family: 'Orbitron', monospace; font-size: 0.8rem; font-weight: 900; color: var(--navy);
+  }
+  .brand-name {
+    font-family: 'Orbitron', monospace; font-size: 0.9rem; font-weight: 700; color: var(--white);
+  }
+  .brand-name span { color: var(--green); }
+  .brand-year { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; color: rgba(255,255,255,0.3); }
+
+  /* ══════════════════════════
+     COMPARISON TABLE
+  ══════════════════════════ */
+  .compare-wrap { overflow-x: auto; }
+  .compare-table {
+    width: 100%; border-collapse: collapse; font-size: 0.82rem;
+  }
+  .compare-table th {
+    background: var(--navy); color: var(--white);
+    font-family: 'Orbitron', monospace; font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; padding: 14px 18px;
+    text-align: left;
+  }
+  .compare-table th:first-child { border-radius: 12px 0 0 0; }
+  .compare-table th:last-child { border-radius: 0 12px 0 0; }
+  .compare-table th.green-th { color: var(--green); }
+  .compare-table td {
+    padding: 12px 18px; border-bottom: 1px solid var(--gray);
+    vertical-align: middle; line-height: 1.5; color: var(--navy);
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:hover td { background: rgba(0,33,96,0.03); }
+  .compare-table td:first-child { font-weight: 700; color: #3a4a70; }
+  .ok { color: #2a8a2a; font-weight: 700; }
+  .no { color: #cc3333; font-weight: 700; }
+
+  /* ══════════════════════════
+     RESPONSIVE
+  ══════════════════════════ */
+  @media (max-width: 680px) {
+    .hero, .section, .footer-cta { padding: 32px 24px; }
+    .analogy-grid { grid-template-columns: 1fr; }
+    .clean-layout { grid-template-columns: 1fr; }
+    .flow-step:not(:last-child) { margin-right: 22px; }
+    .aws-banner { flex-direction: column; text-align: center; }
+    .big-analogy { flex-direction: column; text-align: center; }
+    .layer-row { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══ HERO ══ -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-tag"><div class="dot"></div>HOGAR UNIVERSAL · TRANSFORMACIÓN DIGITAL</div>
+      <div class="hero-layout">
+        <div class="hero-text">
+          <p class="hero-eyebrow">Guía para toda la organización</p>
+          <h1 class="hero-title">¿Qué es el<em>Lago de Datos?</em></h1>
+          <div class="hero-divider"></div>
+          <p class="hero-desc">
+            La herramienta que convierte todos los datos de Hogar Universal
+            en <strong>decisiones inteligentes</strong> para el negocio.
+            Simple, poderosa y 100% en la nube.
+          </p>
+          <div class="hero-pills">
+            <div class="h-pill"><span class="pi">☁️</span> 100% en AWS</div>
+            <div class="h-pill"><span class="pi">🔒</span> Datos seguros</div>
+            <div class="h-pill"><span class="pi">⚡</span> Tiempo real</div>
+            <div class="h-pill"><span class="pi">🧠</span> IA lista</div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <!-- SVG lake illustration -->
+          <svg class="lake-svg" viewBox="0 0 260 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- lake water -->
+            <ellipse cx="130" cy="130" rx="115" ry="55" fill="#001540" opacity="0.9"/>
+            <ellipse cx="130" cy="128" rx="112" ry="50" fill="#002160"/>
+            <!-- water shimmer lines -->
+            <path d="M60 120 Q90 115 120 120 Q150 125 180 120" stroke="rgba(196,214,0,0.3)" stroke-width="2" fill="none"/>
+            <path d="M80 132 Q110 127 140 132 Q165 137 195 132" stroke="rgba(196,214,0,0.2)" stroke-width="1.5" fill="none"/>
+            <path d="M70 144 Q100 140 130 144 Q158 148 185 144" stroke="rgba(196,214,0,0.15)" stroke-width="1" fill="none"/>
+            <!-- data streams into lake -->
+            <!-- ERP stream -->
+            <g>
+              <rect x="8" y="30" width="44" height="30" rx="8" fill="#002d7a" stroke="rgba(196,214,0,0.4)" stroke-width="1.5"/>
+              <text x="30" y="49" font-family="sans-serif" font-size="9" fill="#C4D600" text-anchor="middle" font-weight="bold">ERP</text>
+              <path d="M52 48 Q75 60 90 100" stroke="#C4D600" stroke-width="2" stroke-dasharray="4,3" fill="none" marker-end="url(#arrowG)"/>
+            </g>
+            <!-- CRM stream -->
+            <g>
+              <rect x="8" y="80" width="44" height="30" rx="8" fill="#002d7a" stroke="rgba(196,214,0,0.4)" stroke-width="1.5"/>
+              <text x="30" y="99" font-family="sans-serif" font-size="9" fill="#C4D600" text-anchor="middle" font-weight="bold">CRM</text>
+              <path d="M52 95 Q70 100 88 112" stroke="#C4D600" stroke-width="2" stroke-dasharray="4,3" fill="none"/>
+            </g>
+            <!-- INV stream -->
+            <g>
+              <rect x="8" y="130" width="44" height="30" rx="8" fill="#002d7a" stroke="rgba(196,214,0,0.4)" stroke-width="1.5"/>
+              <text x="30" y="149" font-family="sans-serif" font-size="7.5" fill="#C4D600" text-anchor="middle" font-weight="bold">INVENTARIO</text>
+              <path d="M52 145 Q72 140 90 138" stroke="#C4D600" stroke-width="2" stroke-dasharray="4,3" fill="none"/>
+            </g>
+            <!-- VENTAS stream right -->
+            <g>
+              <rect x="208" y="55" width="44" height="30" rx="8" fill="#002d7a" stroke="rgba(196,214,0,0.4)" stroke-width="1.5"/>
+              <text x="230" y="74" font-family="sans-serif" font-size="8" fill="#C4D600" text-anchor="middle" font-weight="bold">VENTAS</text>
+              <path d="M208 70 Q185 80 170 105" stroke="#C4D600" stroke-width="2" stroke-dasharray="4,3" fill="none"/>
+            </g>
+            <!-- FINANZAS stream right -->
+            <g>
+              <rect x="208" y="105" width="44" height="30" rx="8" fill="#002d7a" stroke="rgba(196,214,0,0.4)" stroke-width="1.5"/>
+              <text x="230" y="121" font-family="sans-serif" font-size="7.5" fill="#C4D600" text-anchor="middle" font-weight="bold">FINANZAS</text>
+              <path d="M208 120 Q186 120 172 125" stroke="#C4D600" stroke-width="2" stroke-dasharray="4,3" fill="none"/>
+            </g>
+            <!-- Central label -->
+            <text x="130" y="124" font-family="'Orbitron',monospace" font-size="11" fill="#C4D600" text-anchor="middle" font-weight="bold">LAGO DE DATOS</text>
+            <text x="130" y="140" font-family="sans-serif" font-size="8.5" fill="rgba(255,255,255,0.5)" text-anchor="middle">Hogar Universal</text>
+            <!-- fish/data nodes -->
+            <circle cx="100" cy="150" r="4" fill="rgba(196,214,0,0.35)"/>
+            <circle cx="150" cy="155" r="3" fill="rgba(196,214,0,0.25)"/>
+            <circle cx="170" cy="142" r="5" fill="rgba(196,214,0,0.2)"/>
+            <!-- arrows def -->
+            <defs>
+              <marker id="arrowG" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 Z" fill="#C4D600"/>
+              </marker>
+            </defs>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ QUÉ ES ══ -->
+  <div class="section">
+    <div class="sec-label">01 — Concepto</div>
+    <h2 class="sec-title">¿Qué es un Lago de Datos?</h2>
+    <p class="sec-sub">Una explicación simple para todos en la organización.</p>
+
+    <div class="analogy-grid">
+      <div class="a-card">
+        <span class="a-ico">🌊</span>
+        <div class="a-lbl">El Lago</div>
+        <p class="a-txt">Imagina un gran lago natural donde llegan múltiples ríos. El Lago de Datos es ese depósito central donde converge toda la información de Hogar Universal.</p>
+      </div>
+      <div class="a-card">
+        <span class="a-ico">🏭</span>
+        <div class="a-lbl">La Fábrica</div>
+        <p class="a-txt">Como una fábrica que recibe materias primas, las limpia, las procesa y produce productos de valor. Los datos son nuestra materia prima más valiosa.</p>
+      </div>
+      <div class="a-card">
+        <span class="a-ico">🧠</span>
+        <div class="a-lbl">El Cerebro</div>
+        <p class="a-txt">Al madurar, el lago se convierte en el cerebro analítico de la empresa: aprende, predice y recomienda acciones para el negocio de forma automática.</p>
+      </div>
+    </div>
+
+    <div class="big-analogy">
+      <div class="ba-icon">💡</div>
+      <div>
+        <div class="ba-title">En palabras simples…</div>
+        <p class="ba-text">
+          El Lago de Datos es el lugar donde <strong>todos los datos de Hogar Universal viven juntos</strong>: ventas, inventario, clientes, finanzas, producción y más.
+          Desde allí podemos <strong>analizarlos, visualizarlos y tomar mejores decisiones</strong> en cada área del negocio — sin importar si eres de ventas, logística, finanzas o mercadeo.
+          <strong>No es una herramienta de IT, es una herramienta de negocio.</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CÓMO FUNCIONA ══ -->
+  <div class="section">
+    <div class="sec-label">02 — Flujo</div>
+    <h2 class="sec-title">¿Cómo funciona el Lago?</h2>
+    <p class="sec-sub">Los datos siguen un camino de 5 pasos: desde el origen hasta las decisiones de negocio.</p>
+    <div class="flow-wrap">
+      <div class="flow-step">
+        <div class="fs-ico">📡</div>
+        <div class="fs-num">PASO 01</div>
+        <div class="fs-lbl">Fuentes de datos</div>
+        <div class="fs-desc">ERP, CRM, inventarios, ventas, finanzas… todos los sistemas de HU.</div>
+      </div>
+      <div class="flow-step">
+        <div class="fs-ico">🚛</div>
+        <div class="fs-num">PASO 02</div>
+        <div class="fs-lbl">Ingestión RAW</div>
+        <div class="fs-desc">Los datos llegan tal como son al lago. Como materia prima sin procesar.</div>
+      </div>
+      <div class="flow-step highlight">
+        <div class="fs-ico">🌊</div>
+        <div class="fs-num">PASO 03</div>
+        <div class="fs-lbl">Lago de Datos</div>
+        <div class="fs-desc">Almacenamiento centralizado, seguro y escalable en la nube AWS.</div>
+      </div>
+      <div class="flow-step">
+        <div class="fs-ico">🔬</div>
+        <div class="fs-num">PASO 04</div>
+        <div class="fs-lbl">Procesamiento</div>
+        <div class="fs-desc">Los datos se limpian, transforman y enriquecen automáticamente.</div>
+      </div>
+      <div class="flow-step">
+        <div class="fs-ico">📊</div>
+        <div class="fs-num">PASO 05</div>
+        <div class="fs-lbl">Consumo</div>
+        <div class="fs-desc">Dashboards, reportes, alertas e IA disponibles para toda la organización.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CAPAS ══ -->
+  <div class="section">
+    <div class="sec-label">03 — Arquitectura</div>
+    <h2 class="sec-title">Las 3 Capas del Lago</h2>
+    <p class="sec-sub">Como refinar el oro: los datos pasan por tres niveles de calidad, de lo crudo a lo precioso.</p>
+    <div class="layers-wrap">
+      <div class="layer-row">
+        <div class="layer-badge bronze"><span class="lb-ico">🥉</span>RAW</div>
+        <div class="layer-body">
+          <div class="layer-name bronze">Capa RAW / Bronce — Materia Prima</div>
+          <p class="layer-desc">Aquí llegan los datos <strong>exactamente como salen</strong> de cada sistema: ventas del ERP, movimientos del CRM, registros de inventario. Sin tocar, sin modificar. Es la copia fiel de la realidad. Si algo sale mal más adelante, siempre podemos volver al origen.</p>
+        </div>
+        <div class="layer-tag"><strong>📥</strong>Datos brutos</div>
+      </div>
+      <div class="layer-row">
+        <div class="layer-badge silver"><span class="lb-ico">🥈</span>STAGE</div>
+        <div class="layer-body">
+          <div class="layer-name silver">Capa STAGE / Plata — Datos Curados</div>
+          <p class="layer-desc">Los datos se <strong>limpian, validan y estandarizan</strong>. Se eliminan duplicados, se corrigen formatos, se completan valores vacíos. Es como lavar y clasificar la materia prima antes de usarla. Aquí vive la calidad del dato.</p>
+        </div>
+        <div class="layer-tag"><strong>🧹</strong>Datos limpios</div>
+      </div>
+      <div class="layer-row">
+        <div class="layer-badge gold"><span class="lb-ico">🥇</span>GOLD</div>
+        <div class="layer-body">
+          <div class="layer-name gold">Capa GOLD / Oro — Datos de Valor</div>
+          <p class="layer-desc">Los datos ya <strong>transformados y enriquecidos</strong> listos para análisis, dashboards e inteligencia artificial. Aquí se construyen los KPIs, los modelos predictivos y los reportes ejecutivos. Esta es la capa que <strong>genera valor para el negocio.</strong></p>
+        </div>
+        <div class="layer-tag"><strong>✨</strong>Datos de valor</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ AWS ══ -->
+  <div class="section">
+    <div class="sec-label">04 — Nube AWS</div>
+    <h2 class="sec-title">100% en la Nube — Amazon Web Services</h2>
+    <p class="sec-sub">Nuestro lago vive en AWS, la plataforma de nube más avanzada del mundo. Esto nos da superpoderes.</p>
+    <div class="aws-banner">
+      <div class="aws-logo">☁️</div>
+      <div>
+        <div class="aws-banner-title">¿Por qué AWS es importante para el lago?</div>
+        <p class="aws-banner-text">
+          AWS no es simplemente "el servidor donde guardamos datos". Es la infraestructura que permite que nuestro Lago de Datos
+          <strong>crezca sin límites, esté disponible 24/7, sea seguro</strong> y pueda integrar inteligencia artificial sin necesidad
+          de comprar servidores físicos costosos. Todo se paga por uso, como la luz o el agua.
+        </p>
+      </div>
+    </div>
+    <div class="aws-grid">
+      <div class="aws-card">
+        <div class="ac-ico">🪣</div>
+        <div class="ac-name">AWS S3</div>
+        <div class="ac-lbl">El Gran Almacén</div>
+        <p class="ac-desc">Donde viven físicamente todos nuestros datos. Capacidad prácticamente ilimitada y muy económica.</p>
+      </div>
+      <div class="aws-card">
+        <div class="ac-ico">⚙️</div>
+        <div class="ac-name">AWS GLUE</div>
+        <div class="ac-lbl">El Procesador</div>
+        <p class="ac-desc">Limpia, transforma y mueve datos automáticamente entre las capas del lago. Trabaja solo, sin intervención humana.</p>
+      </div>
+      <div class="aws-card">
+        <div class="ac-ico">🔍</div>
+        <div class="ac-name">AMAZON ATHENA</div>
+        <div class="ac-lbl">El Buscador</div>
+        <p class="ac-desc">Consulta millones de registros en segundos. Cualquier analista puede hacer preguntas al lago fácilmente.</p>
+      </div>
+      <div class="aws-card">
+        <div class="ac-ico">📊</div>
+        <div class="ac-name">AWS QUICKSIGHT</div>
+        <div class="ac-lbl">Los Tableros</div>
+        <p class="ac-desc">Dashboards visuales e interactivos para todos los líderes. La información del lago en pantalla, clara y en tiempo real.</p>
+      </div>
+      <div class="aws-card">
+        <div class="ac-ico">🤖</div>
+        <div class="ac-name">AWS SAGEMAKER</div>
+        <div class="ac-lbl">La IA</div>
+        <p class="ac-desc">Construye y ejecuta modelos de inteligencia artificial sobre nuestros datos para predecir demanda, riesgo y más.</p>
+      </div>
+      <div class="aws-card">
+        <div class="ac-ico">🔐</div>
+        <div class="ac-name">AWS IAM</div>
+        <div class="ac-lbl">El Guardián</div>
+        <p class="ac-desc">Controla quién puede ver qué datos. Seguridad de nivel bancario para toda la información de HU.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ DATO LIMPIO ══ -->
+  <div class="section">
+    <div class="sec-label">05 — Calidad del Dato</div>
+    <h2 class="sec-title">El Dato Limpio es el Activo más Valioso</h2>
+    <p class="sec-sub">Un lago con datos sucios produce decisiones equivocadas. La calidad no es opcional.</p>
+    <div class="clean-layout">
+      <div class="clean-bad">
+        <div class="clean-head"><span class="ch-ico">⚠️</span>Sin datos limpios…</div>
+        <div class="clean-list">
+          <div class="clean-item"><div class="ci-dot">✗</div><span>Los reportes muestran <strong>números incorrectos</strong> y nadie confía en ellos</span></div>
+          <div class="clean-item"><div class="ci-dot">✗</div><span>Se toman decisiones basadas en <strong>información duplicada o incompleta</strong></span></div>
+          <div class="clean-item"><div class="ci-dot">✗</div><span>Los modelos de IA aprenden <strong>patrones equivocados</strong> y fallan en sus predicciones</span></div>
+          <div class="clean-item"><div class="ci-dot">✗</div><span>Se pierde tiempo valioso <strong>validando datos</strong> en lugar de analizarlos</span></div>
+          <div class="clean-item"><div class="ci-dot">✗</div><span>El inventario, las ventas y las finanzas <strong>no cuadran entre sí</strong></span></div>
+        </div>
+      </div>
+      <div class="clean-good">
+        <div class="clean-head"><span class="ch-ico">✅</span>Con datos limpios…</div>
+        <div class="clean-list">
+          <div class="clean-item"><div class="ci-dot">✓</div><span>Todos los equipos <strong>confían en los mismos números</strong> y hablan el mismo idioma</span></div>
+          <div class="clean-item"><div class="ci-dot">✓</div><span>Las decisiones se toman <strong>más rápido y con mayor certeza</strong></span></div>
+          <div class="clean-item"><div class="ci-dot">✓</div><span>La IA predice con <strong>alta precisión</strong> la demanda, el riesgo y las oportunidades</span></div>
+          <div class="clean-item"><div class="ci-dot">✓</div><span>Los líderes tienen <strong>visibilidad total</strong> del negocio en tiempo real</span></div>
+          <div class="clean-item"><div class="ci-dot">✓</div><span>Hogar Universal <strong>compite con ventaja</strong> basada en información, no en intuición</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="clean-banner">
+      <div class="cb-ico">🏗️</div>
+      <p class="cb-txt">
+        <strong>¿Cómo garantizamos datos limpios?</strong> Cada dato que entra al lago pasa por validaciones automáticas: se detectan duplicados, se verifican formatos, se completan campos vacíos y se alerta cuando algo no cuadra. La <strong>calidad del dato es responsabilidad de todos</strong> — desde quien lo genera en tienda hasta quien lo consume en gerencia.
+      </p>
+    </div>
+  </div>
+
+  <!-- ══ COMPARATIVO ══ -->
+  <div class="section">
+    <div class="sec-label">06 — Comparativo</div>
+    <h2 class="sec-title">Antes vs. Después del Lago</h2>
+    <p class="sec-sub">¿Cómo cambia la forma de trabajar con datos en Hogar Universal?</p>
+    <div class="compare-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>¿Qué necesitas saber?</th>
+            <th>❌ Sin Lago de Datos</th>
+            <th class="green-th">✅ Con Lago de Datos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>¿Cuánto vendimos esta semana?</td>
+            <td class="no">Esperar reporte manual del martes</td>
+            <td class="ok">Dashboard en tiempo real, 24/7</td>
+          </tr>
+          <tr>
+            <td>¿Qué producto se va a agotar?</td>
+            <td class="no">Esperar a que suceda y reaccionar</td>
+            <td class="ok">Alerta automática días antes con modelo predictivo</td>
+          </tr>
+          <tr>
+            <td>¿Qué clientes están en riesgo de no volver?</td>
+            <td class="no">No se puede saber con certeza</td>
+            <td class="ok">Modelo de churn identifica perfiles de riesgo</td>
+          </tr>
+          <tr>
+            <td>¿Cuánto comprar al proveedor el mes que viene?</td>
+            <td class="no">Estimado a criterio del comprador</td>
+            <td class="ok">Predicción de demanda basada en historial e IA</td>
+          </tr>
+          <tr>
+            <td>¿Qué le pasa a la línea sala-comedor?</td>
+            <td class="no">Reunión, llamadas, búsqueda en Excel</td>
+            <td class="ok">Análisis disponible en minutos con causa detectada</td>
+          </tr>
+          <tr>
+            <td>¿Cómo conectamos ventas, inventario y finanzas?</td>
+            <td class="no">Cruces manuales en Excel propensos a error</td>
+            <td class="ok">Integración automática y en tiempo real en el lago</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ BENEFICIOS ══ -->
+  <div class="section">
+    <div class="sec-label">07 — Beneficios</div>
+    <h2 class="sec-title">Lo que el Lago le da a Hogar Universal</h2>
+    <p class="sec-sub">Beneficios concretos para cada área de la organización.</p>
+    <div class="benefits-grid">
+      <div class="ben-card">
+        <span class="bc-ico">🎯</span>
+        <div class="bc-lbl">Decisiones más rápidas</div>
+        <p class="bc-txt">La información está disponible en minutos, no en días. Los líderes deciden con datos, no con suposiciones.</p>
+      </div>
+      <div class="ben-card">
+        <span class="bc-ico">🔭</span>
+        <div class="bc-lbl">Visión 360°</div>
+        <p class="bc-txt">Por primera vez, toda la compañía ve los mismos datos, al mismo tiempo, con el mismo nivel de detalle.</p>
+      </div>
+      <div class="ben-card">
+        <span class="bc-ico">📉</span>
+        <div class="bc-lbl">Menos costos ocultos</div>
+        <p class="bc-txt">Se detectan ineficiencias, excesos de inventario y gastos innecesarios que antes eran invisibles.</p>
+      </div>
+      <div class="ben-card">
+        <span class="bc-ico">🤖</span>
+        <div class="bc-lbl">Inteligencia Artificial lista</div>
+        <p class="bc-txt">Con el lago maduro, podemos activar IA para predecir demanda, detectar anomalías y automatizar procesos.</p>
+      </div>
+      <div class="ben-card">
+        <span class="bc-ico">🚀</span>
+        <div class="bc-lbl">Escalabilidad sin límite</div>
+        <p class="bc-txt">El lago crece con el negocio. Más tiendas, más productos, más países: el lago se adapta sin fricción.</p>
+      </div>
+      <div class="ben-card">
+        <span class="bc-ico">🔐</span>
+        <div class="bc-lbl">Datos seguros y gobernados</div>
+        <p class="bc-txt">Cada persona accede solo a lo que necesita. La información confidencial está protegida en todo momento.</p>
+      </div>
+      <div class="ben-card">
+        <span class="bc-ico">⏱️</span>
+        <div class="bc-lbl">Tiempo de equipo liberado</div>
+        <p class="bc-txt">Menos horas en Excel, menos reuniones para cuadrar números. Más tiempo para analizar y actuar.</p>
+      </div>
+      <div class="ben-card">
+        <span class="bc-ico">🌍</span>
+        <div class="bc-lbl">Competitividad real</div>
+        <p class="bc-txt">Las empresas que ganan en el mercado moderno son las que mejor entienden sus datos. HU está tomando esa ventaja.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ ROLES ══ -->
+  <div class="section">
+    <div class="sec-label">08 — Tu Rol</div>
+    <h2 class="sec-title">¿Cómo te beneficia a ti?</h2>
+    <p class="sec-sub">El lago no es solo para el equipo de tecnología. Es para toda la organización.</p>
+    <div class="roles-grid">
+      <div class="role-card">
+        <span class="rc-ico">🛍️</span>
+        <div class="rc-role">Área Comercial</div>
+        <div class="rc-lbl">Ver qué vende y por qué</div>
+        <p class="rc-desc">Dashboards de ventas por tienda, producto y vendedor. Alertas cuando una línea cae o un producto explota.</p>
+      </div>
+      <div class="role-card">
+        <span class="rc-ico">📦</span>
+        <div class="rc-role">Abastecimiento</div>
+        <div class="rc-lbl">Comprar lo justo, en el momento exacto</div>
+        <p class="rc-desc">Predicción de demanda para evitar quiebres de stock y excesos de inventario que inmovilicen capital.</p>
+      </div>
+      <div class="role-card">
+        <span class="rc-ico">💰</span>
+        <div class="rc-role">Finanzas</div>
+        <div class="rc-lbl">Cifras únicas y confiables</div>
+        <p class="rc-desc">Un solo número para toda la organización. Sin cruces manuales, sin versiones distintas del mismo reporte.</p>
+      </div>
+      <div class="role-card">
+        <span class="rc-ico">🚚</span>
+        <div class="rc-role">Logística</div>
+        <div class="rc-lbl">Visibilidad total del flujo</div>
+        <p class="rc-desc">Trazabilidad de pedidos, rutas y entregas. Detección temprana de cuellos de botella en la cadena.</p>
+      </div>
+      <div class="role-card">
+        <span class="rc-ico">📣</span>
+        <div class="rc-role">Mercadeo</div>
+        <div class="rc-lbl">Conocer al cliente de verdad</div>
+        <p class="rc-desc">Segmentación precisa, análisis de comportamiento, efectividad de campañas medida con datos reales.</p>
+      </div>
+      <div class="role-card">
+        <span class="rc-ico">🏭</span>
+        <div class="rc-role">Producción</div>
+        <div class="rc-lbl">Eficiencia medida y mejorada</div>
+        <p class="rc-desc">Monitoreo de líneas de producción, calidad, tiempos y costos conectados al negocio en tiempo real.</p>
+      </div>
+      <div class="role-card">
+        <span class="rc-ico">👥</span>
+        <div class="rc-role">Gerencia</div>
+        <div class="rc-lbl">El negocio en una pantalla</div>
+        <p class="rc-desc">Tablero ejecutivo con los KPIs del negocio actualizados al instante. Decisiones estratégicas con datos, no intuición.</p>
+      </div>
+      <div class="role-card">
+        <span class="rc-ico">⚖️</span>
+        <div class="rc-role">Jurídica</div>
+        <div class="rc-lbl">Trazabilidad y cumplimiento</div>
+        <p class="rc-desc">Todos los movimientos de datos auditables. Cumplimiento de regulaciones de protección de datos garantizado.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ FOOTER CTA ══ -->
+  <div class="footer-cta">
+    <div class="cta-inner">
+      <div class="cta-tag">🚀 HOGAR UNIVERSAL · ESTRATEGIA DE DATOS 2024</div>
+      <h2 class="cta-title">El Lago de Datos es de <span>todos</span></h2>
+      <p class="cta-text">
+        No es un proyecto de tecnología. Es la <strong>columna vertebral de cómo Hogar Universal
+        toma decisiones</strong> hoy y en el futuro. Cada dato que generas en tu trabajo diario
+        alimenta el lago y hace más inteligente a la organización.
+      </p>
+      <div class="cta-steps">
+        <div class="cta-step">
+          <div class="cs-ico">🎮</div>
+          <div class="cs-lbl">Completa el simulador educativo</div>
+        </div>
+        <div class="cta-step">
+          <div class="cs-ico">📊</div>
+          <div class="cs-lbl">Explora los dashboards de tu área</div>
+        </div>
+        <div class="cta-step">
+          <div class="cs-ico">❓</div>
+          <div class="cs-lbl">Pregunta qué datos pueden ayudarte</div>
+        </div>
+        <div class="cta-step">
+          <div class="cs-ico">🤝</div>
+          <div class="cs-lbl">Sé parte del cambio</div>
+        </div>
+      </div>
+      <div class="brand-line">
+        <div class="brand-logo">HU</div>
+        <div>
+          <div class="brand-name">HOGAR <span>UNIVERSAL</span></div>
+          <div class="brand-year">LAGO DE DATOS UNIVERSAL · 2024</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page -->
+</body>
+</html>
